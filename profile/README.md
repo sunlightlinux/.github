@@ -1,0 +1,40 @@
+# Sunlight Linux
+
+**A UEFI-only Linux distribution based on Void Linux, built around its own
+init system.** [slinit](https://github.com/sunlightlinux/slinit) runs as
+PID 1, sessions are registered by [slinit-logind](https://github.com/sunlightlinux/slinit)
+through [slpam](https://github.com/sunlightlinux/slpam) instead of elogind,
+and the base system is installed by [slinstaller](https://github.com/sunlightlinux/slinstaller)
+from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
+
+## Projects
+
+| Project | What it is | Language | Release |
+|---|---|---|---|
+| [**slinit**](https://github.com/sunlightlinux/slinit) | Init system and service manager: PID 1, user mode or container; dinit-compatible, with features from runit, s6, OpenRC, upstart, finit, launchd, immortal, sysvinit and systemd's service manager | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinit?sort=semver&label=) |
+| [**slpam**](https://github.com/sunlightlinux/slpam) | `pam_slinit.so`: registers logins with slinit-logind, so a system logs users in without `pam_elogind.so` | C | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slpam?sort=semver&label=) |
+| [**slinstaller**](https://github.com/sunlightlinux/slinstaller) | System installer: partitions (GPT, LUKS, LVM, RAID), installs the base with xbps, sets up GRUB and a first boot under slinit | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinstaller?sort=semver&label=) |
+| [**slkernel**](https://github.com/sunlightlinux/slkernel) | The kernel: AOSP's `android-mainline` branches plus a small, listed set of Sunlight patches, released as tags | — | tags |
+| [**slpkgs**](https://github.com/sunlightlinux/slpkgs) | Package collection: an `xbps-src` fork of void-packages, with the Sunlight delta on `next` | shell | — |
+| [**sldocs**](https://github.com/sunlightlinux/sldocs) | Requirements, specs, plans, the known-good configuration, and findings: bugs, fixes and what hid them | Markdown | — |
+| [**slmanifests**](https://github.com/sunlightlinux/slmanifests) | The `repo` manifest that checks all of the above out into one tree | XML | — |
+
+## Get the source
+
+```bash
+repo init -u https://github.com/sunlightlinux/slmanifests.git -b main
+repo sync -j4
+```
+
+[slmanifests](https://github.com/sunlightlinux/slmanifests#projects) shows
+where each project lands in the tree; each project's README says how to
+build, test and contribute to it.
+
+## Status
+
+Under active development. Each project states its own maturity on its
+front page, and [sldocs](https://github.com/sunlightlinux/sldocs) records
+what is met, what is planned and what is not true yet.
+
+All Sunlight code is licensed under Apache 2.0, except the kernel (GPL-2.0)
+and the parts imported from upstreams, which keep their own licences.
