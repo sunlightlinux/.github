@@ -30,6 +30,19 @@ repo sync -j4
 where each project lands in the tree; each project's README says how to
 build, test and contribute to it.
 
+## Direction
+
+Sunlight is being built towards two targets, both on x86_64:
+
+- **Professional audio/video**: a low-latency workstation for JACK and
+  PipeWire, on Sunlight's own full-preemption kernel and an init system
+  that sets real-time scheduling per service.
+- **Enterprise server**: a release supported for three years, on a frozen
+  package set, a long-term kernel and slinit's long-term-support line.
+
+Neither is delivered yet. The [plan](https://github.com/sunlightlinux/sldocs/blob/main/plans/distribution-pro-audio-video-and-enterprise-server.md)
+records what exists towards each, what is missing, and the order of work.
+
 ## Status
 
 Under active development. Each project states its own maturity on its
