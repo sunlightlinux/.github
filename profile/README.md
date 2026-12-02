@@ -14,10 +14,15 @@ from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
 | [**slinit**](https://github.com/sunlightlinux/slinit) | Init system and service manager: PID 1, user mode or container; dinit-compatible, with features from runit, s6, OpenRC, upstart, finit, launchd, immortal, sysvinit and systemd's service manager | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinit?sort=semver&label=) |
 | [**slpam**](https://github.com/sunlightlinux/slpam) | `pam_slinit.so`: registers logins with slinit-logind, so a system logs users in without `pam_elogind.so` | C | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slpam?sort=semver&label=) |
 | [**slinstaller**](https://github.com/sunlightlinux/slinstaller) | System installer: partitions (GPT, LUKS, LVM, RAID), installs the base with xbps, sets up GRUB and a first boot under slinit | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinstaller?sort=semver&label=) |
-| [**slkernel**](https://github.com/sunlightlinux/slkernel) | The kernel: AOSP's `android-mainline` branches plus a small, listed set of Sunlight patches, released as tags | — | tags |
+| [**slkernel**](https://github.com/sunlightlinux/slkernel) | The kernel: AOSP's `android-mainline` branches plus a small, listed set of Sunlight patches, released as tags | — | [tags](https://github.com/sunlightlinux/slkernel/tags) |
 | [**slpkgs**](https://github.com/sunlightlinux/slpkgs) | Package collection: an `xbps-src` fork of void-packages, with the Sunlight delta on `next` | shell | — |
 | [**sldocs**](https://github.com/sunlightlinux/sldocs) | Requirements, specs, plans, the known-good configuration, and findings: bugs, fixes and what hid them | Markdown | — |
 | [**slmanifests**](https://github.com/sunlightlinux/slmanifests) | The `repo` manifest that checks all of the above out into one tree | XML | — |
+
+Not sure which one you need? The organization's
+[contributing guide](https://github.com/sunlightlinux/.github/blob/main/CONTRIBUTING.md#finding-the-right-repository)
+maps each part of the system (a service, a login, a package, the kernel) to
+its repository.
 
 ## Get the source
 
