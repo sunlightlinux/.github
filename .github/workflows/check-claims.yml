@@ -1,0 +1,92 @@
+# Once a week, and when the profile changes, ask Claude whether every
+# statement the profile makes about a project is in that project's own
+# README, and write the answer in the run summary.
+#
+# Why this exists: check-org.yml checks form: links, headings, the list
+# of projects. The rule that matters most here (CLAUDE.md, rule 1: a
+# claim about a project must be something its README says) had no check
+# but the reader, and it breaks without this repository changing: a
+# project drops a feature or rewords its front page, and the
+# organization's page goes on saying the old thing.
+#
+# What is sent: profile/README.md and the README of each project its
+# table lists (the first 32 kB of each). The model has no tools and its
+# answer goes only to the summary. It is advice, not a gate: read what
+# it reports against the two texts before changing either.
+#
+# Cost: one request to Claude Haiku 5.5, of about 100 kB, and only when
+# something changed: the input is hashed, and an input that was already
+# checked is not sent again. A week in which neither the profile nor a
+# README moved costs nothing.
+#
+# Security: runs from main on a schedule, on a push to main or by hand,
+# never on a pull request; the texts are data from the organization's
+# own repositories.
+#
+# Setup: repository secret ANTHROPIC_API_KEY.
+name: check claims
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - profile/README.md
+      - .github/scripts/profile-claims*
+      - .github/workflows/check-claims.yml
+  schedule:
+    - cron: '11 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ask even if this exact input was already checked"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  claims:
+    name: the profile against each project's README
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect the profile and the READMEs
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .github/scripts/profile-claims.sh "$RUNNER_TEMP/claims-user.txt"
+          # The prompt is part of what was checked: a changed question
+          # is a new check of the same texts.
+          hash=$(cat .github/scripts/profile-claims-system.txt "$RUNNER_TEMP/claims-user.txt" | sha256sum | cut -c1-32)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+      - name: Was this input already checked?
+        id: seen
+        uses: actions/cache@v6
+        with:
+          path: .claims-checked
+          key: claims-${{ steps.collect.outputs.hash }}
+      - name: Nothing changed
+        if: steps.seen.outputs.cache-hit == 'true' && !inputs.force
+        run: echo "The profile and the READMEs are the ones already checked (${{ steps.collect.outputs.hash }}); nothing was sent." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Ask Claude
+        id: ask
+        if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        uses: sunlightlinux/slinit/.github/actions/ask-claude@main
+        with:
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          workspace-id: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+          system-file: .github/scripts/profile-claims-system.txt
+          user-file: ${{ runner.temp }}/claims-user.txt
+          effort: medium
+          max-tokens: "3000"
+          max-input-bytes: "300000"
+          title: The profile against each project's README
+          note: from profile/README.md and the start of each README
+      # Only an input that was answered counts as checked; a failed
+      # request leaves no mark, so the next run asks again.
+      - name: Remember this input
+        if: steps.ask.outputs.answered == 'true'
+        run: date -u +%FT%TZ > .claims-checked

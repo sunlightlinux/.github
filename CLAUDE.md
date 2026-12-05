@@ -6,9 +6,11 @@ repository of Sunlight Linux on GitHub.
 Nothing here is built, and every file is public the moment it lands on
 `main`: `profile/README.md` is the organization's front page, and the
 community files are shown in every repository that has none of its own.
-CI checks form only (`.github/scripts/check-org.sh`: links, headings,
-the list of projects); a claim that is wrong is not caught, it is read
-by visitors. Run the script before committing.
+CI checks form (`.github/scripts/check-org.sh`: links, headings, the
+list of projects); run the script before committing. A weekly job
+(`check-claims.yml`) asks Claude whether each statement of the profile
+is in the project's README; it is advice after the fact, so a claim
+that is wrong is still read by visitors first.
 
 ## 1. A claim you cannot check does not go in
 
