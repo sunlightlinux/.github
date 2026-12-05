@@ -43,7 +43,8 @@ Sunlight is being built towards two targets, both on x86_64:
   PipeWire, on Sunlight's own full-preemption kernel and an init system
   that sets real-time scheduling per service.
 - **Enterprise server**: a release supported for three years, on a frozen
-  package set, a long-term kernel and slinit's long-term-support line.
+  package set, slinit's long-term-support line and a long-term kernel
+  line, which slkernel does not have yet: it follows a rolling upstream.
 
 Neither is delivered yet. The [plan](https://github.com/sunlightlinux/sldocs/blob/main/plans/distribution-pro-audio-video-and-enterprise-server.md)
 records what exists towards each, what is missing, and the order of work.
