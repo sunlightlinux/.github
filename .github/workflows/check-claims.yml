@@ -81,7 +81,7 @@ jobs:
           system-file: .github/scripts/profile-claims-system.txt
           user-file: ${{ runner.temp }}/claims-user.txt
           effort: medium
-          max-tokens: "3000"
+          max-tokens: "12000"
           max-input-bytes: "300000"
           title: The profile against each project's README
           note: from profile/README.md and the start of each README
