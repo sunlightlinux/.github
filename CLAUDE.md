@@ -3,10 +3,12 @@
 Guidance for LLM-assisted work in **.github**, the organization-wide
 repository of Sunlight Linux on GitHub.
 
-Nothing here is built or tested, and every file is public the moment it
-lands on `main`: `profile/README.md` is the organization's front page,
-and the community files are shown in every repository that has none of
-its own. A mistake here is not caught by CI; it is read by visitors.
+Nothing here is built, and every file is public the moment it lands on
+`main`: `profile/README.md` is the organization's front page, and the
+community files are shown in every repository that has none of its own.
+CI checks form only (`.github/scripts/check-org.sh`: links, headings,
+the list of projects); a claim that is wrong is not caught, it is read
+by visitors. Run the script before committing.
 
 ## 1. A claim you cannot check does not go in
 

@@ -43,6 +43,7 @@ project's own documents rather than repeat them.
 | [.github/ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE) | Issue forms of a repository without its own `.github/ISSUE_TEMPLATE/` |
 | [.github/pull_request_template.md](.github/pull_request_template.md) | The pull-request description of a repository without one |
 | [CLAUDE.md](CLAUDE.md) | Guidance for LLM-assisted edits to this repository |
+| [.github/workflows/](.github/workflows), [.github/scripts/](.github/scripts) | Nothing for other repositories: this repository's own check of links, headings and the list of projects |
 
 ## Contributing
 

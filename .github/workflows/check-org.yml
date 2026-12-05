@@ -1,0 +1,57 @@
+# Checks what can be checked in a repository with no build.
+#
+# Why this exists: nothing here fails loudly, and everything here is
+# public the moment it lands on main. The profile links to a heading of
+# CONTRIBUTING.md, repeats the manifest's list of projects, and shows a
+# release badge per project; rename the heading, add a project to the
+# manifest or point a badge at a repository without tags, and the front
+# page of the organization is wrong with nothing to say so.
+#
+# What is deliberately NOT here: whether a claim is true. The script
+# checks form, links and lists; what the profile says about a project
+# is still checked by reading that project's README.
+#
+# Two jobs. `offline` checks what the checkout can answer. `external`
+# asks GitHub: the profile lists the projects of slmanifests' default.xml,
+# every github.com/sunlightlinux link exists, and a linked heading in
+# another repository exists there. It asks the REST API with the job's
+# token rather than fetching pages: github.com answers 503 to anonymous
+# page fetches from a runner for files that exist.
+#
+# `external` runs on pushes too, unlike the same job in sldocs: changes
+# land here directly on main, and main is what visitors see. It runs
+# weekly because this repository can go wrong without changing: a
+# project added to the manifest, a heading renamed in another README.
+#
+# pull_request, never pull_request_target: the job runs the script of
+# the change under review, so it must not hold more than a read token.
+name: check org
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '53 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: lists, links, templates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: .github/scripts/check-org.sh
+
+  external:
+    name: manifest and links on GitHub
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: .github/scripts/check-org.sh --external
+        env:
+          GH_TOKEN: ${{ github.token }}
