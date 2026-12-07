@@ -14,7 +14,7 @@ that is wrong is still read by visitors first.
 
 ## 1. A claim you cannot check does not go in
 
-The profile describes seven projects. Every sentence about one of them
+The profile describes eight projects. Every sentence about one of them
 must be something that project's own README already says; check it
 there before writing it. If the project's README does not say it, the
 profile does not either.
@@ -36,7 +36,7 @@ project.
 
 ## 4. Scope
 
-- `profile/README.md` lists the seven projects of the `repo` manifest
+- `profile/README.md` lists the eight projects of the `repo` manifest
   ([slmanifests](https://github.com/sunlightlinux/slmanifests)). Adding
   or removing one follows a change to the manifest, not the other way
   round.

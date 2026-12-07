@@ -16,6 +16,7 @@ from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
 | [**slinstaller**](https://github.com/sunlightlinux/slinstaller) | System installer: partitions (GPT, LUKS, LVM, RAID), installs the base with xbps, sets up GRUB and a first boot under slinit | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slinstaller?sort=semver&label=) |
 | [**slkernel**](https://github.com/sunlightlinux/slkernel) | The kernel: AOSP's `android-mainline` branches plus a small, listed set of Sunlight patches, released as tags | — | [tags](https://github.com/sunlightlinux/slkernel/tags) |
 | [**slpkgs**](https://github.com/sunlightlinux/slpkgs) | Package collection: an `xbps-src` fork of void-packages, with the Sunlight delta on `next` | shell | — |
+| [**slxbps**](https://github.com/sunlightlinux/slxbps) | The XBPS package manager ported to Go, as a drop-in replacement for the C tools; early: the read side only, the distribution still installs with the C xbps | Go | — |
 | [**sldocs**](https://github.com/sunlightlinux/sldocs) | Requirements, specs, plans, the known-good configuration, and findings: bugs, fixes and what hid them | Markdown | — |
 | [**slmanifests**](https://github.com/sunlightlinux/slmanifests) | The `repo` manifest that checks all of the above out into one tree | XML | — |
 

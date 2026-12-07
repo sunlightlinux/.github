@@ -15,6 +15,7 @@ and a documentation repository.
 | slkernel | [CONTRIBUTING.md](https://github.com/sunlightlinux/slkernel/blob/main/CONTRIBUTING.md) |
 | slpkgs | [CONTRIBUTING.md](https://github.com/sunlightlinux/slpkgs/blob/main/CONTRIBUTING.md) |
 | sldocs | [CONTRIBUTING.md](https://github.com/sunlightlinux/sldocs/blob/main/CONTRIBUTING.md) |
+| slxbps | [CONTRIBUTING.md](https://github.com/sunlightlinux/slxbps/blob/main/CONTRIBUTING.md) |
 | slmanifests | [CONTRIBUTING.md](https://github.com/sunlightlinux/slmanifests/blob/main/CONTRIBUTING.md) |
 
 ## Finding the right repository
@@ -24,6 +25,7 @@ and a documentation repository.
 - Installing the system: **slinstaller**
 - The kernel's source or patches: **slkernel**; its `.config` and package recipe: **slpkgs**
 - A package, its template or the mirror: **slpkgs**
+- The Go port of the package manager itself (`xbps-query` and the other `xbps-*` tools): **slxbps**
 - A requirement, spec, plan or a write-up of a bug: **sldocs**
 - What a `repo sync` checks out: **slmanifests**
 
