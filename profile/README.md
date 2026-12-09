@@ -18,7 +18,9 @@ from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
 | [**slpkgs**](https://github.com/sunlightlinux/slpkgs) | Package collection: an `xbps-src` fork of void-packages, with the Sunlight delta on `next` | shell | — |
 | [**slxbps**](https://github.com/sunlightlinux/slxbps) | The XBPS package manager ported to Go, as a drop-in replacement for the C tools, plus `slxbps`, a front end with history and undo; not yet used on real systems, so the distribution still installs with the C xbps | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slxbps?sort=semver&label=) |
 | [**sldocs**](https://github.com/sunlightlinux/sldocs) | Requirements, specs, plans, the known-good configuration, and findings: bugs, fixes and what hid them | Markdown | — |
+| [**.github**](https://github.com/sunlightlinux/.github) | The organization-wide files: this profile, and the community files (code of conduct, contributing guide, security policy, issue and pull-request templates) a repository uses when it has none of its own | Markdown | — |
 | [**slmanifests**](https://github.com/sunlightlinux/slmanifests) | The `repo` manifest that checks all of the above out into one tree | XML | — |
+| [**ci**](https://github.com/sunlightlinux/ci) | Continuous integration: the Jenkins pipeline that builds packages with `xbps-src` on Sunlight build machines, and the scripts and settings of the machines that build, sign, publish and watch the distribution | shell | — |
 
 Not sure which one you need? The organization's
 [contributing guide](https://github.com/sunlightlinux/.github/blob/main/CONTRIBUTING.md#finding-the-right-repository)

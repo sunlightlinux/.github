@@ -12,7 +12,8 @@
 # there are no typographic quotes.
 #
 # With --external it also asks GitHub: the profile lists exactly the
-# projects of the slmanifests manifest, every github.com/sunlightlinux
+# projects of the slmanifests manifest and those in $outside (ci, which
+# the manifest does not check out), every github.com/sunlightlinux
 # link exists, a link to a heading of another repository's document
 # names a heading that exists there, and every release badge points at
 # a repository that has a tag to show.
@@ -28,6 +29,8 @@ cd "$(dirname "$0")/../.."
 
 org=sunlightlinux
 self=.github
+# On the profile although the manifest does not check them out.
+outside=ci
 tmp=$(mktemp -d) || exit 2
 trap 'rm -rf "$tmp"' EXIT
 
@@ -80,13 +83,18 @@ while read -r text repo; do
 done < "$tmp/readme.rows"
 cut -d' ' -f2 "$tmp/readme.rows" | sort > "$tmp/readme.set"
 
-grep -oE '^\| [a-z0-9._-]+ \| \[CONTRIBUTING\.md\]\(https://github\.com/'$org'/[^/]+/' CONTRIBUTING.md |
+# A row links to the project's own guide, or says "this guide" when the
+# project has none (ci) or is this repository.
+awk '/^\| Project \| Its guide \|/{t=1; next} t && !/^\|/{exit} t && !/^\|---/' CONTRIBUTING.md > "$tmp/contrib.table"
+[ -s "$tmp/contrib.table" ] || { echo "check-org: no table of guides found in CONTRIBUTING.md" >&2; exit 2; }
+grep -oE '^\| [a-z0-9._-]+ \| \[CONTRIBUTING\.md\]\(https://github\.com/'$org'/[^/]+/' "$tmp/contrib.table" |
 	sed -E 's/^\| ([^ ]+) \| .*\/'$org'\/([^/]+)\/$/\1 \2/' > "$tmp/contrib.rows"
-[ -s "$tmp/contrib.rows" ] || { echo "check-org: no table of guides found in CONTRIBUTING.md" >&2; exit 2; }
 while read -r text repo; do
 	[ "$text" = "$repo" ] || err CONTRIBUTING.md "row '$text' links to the repository '$repo'"
 done < "$tmp/contrib.rows"
-cut -d' ' -f2 "$tmp/contrib.rows" | sort > "$tmp/contrib.set"
+grep -vE '^\| [a-z0-9._-]+ \| (\[CONTRIBUTING\.md\]\(https://github\.com/'$org'/[^/]+/blob/main/CONTRIBUTING\.md\)|this guide(: [^|]+)?) \|$' "$tmp/contrib.table" > "$tmp/out" &&
+	err CONTRIBUTING.md "a row of the table of guides neither links a guide nor says 'this guide': $(tr '\n' ' ' < "$tmp/out")"
+sed -E 's/^\| ([a-z0-9._-]+) \|.*/\1/' "$tmp/contrib.table" | sort > "$tmp/contrib.set"
 
 for other in readme:README.md contrib:CONTRIBUTING.md; do
 	d=$(diff "$tmp/profile.set" "$tmp/${other%%:*}.set" | grep '^[<>]' | tr '\n' ' ')
@@ -223,15 +231,15 @@ if [ "${1:-}" = --external ]; then
 	gh auth status >/dev/null 2>&1 || [ -n "${GH_TOKEN:-}" ] ||
 		{ echo "check-org: --external needs gh logged in or GH_TOKEN" >&2; exit 2; }
 
-	# The profile lists the manifest's projects: all of them, and nothing
-	# else. This repository is in the manifest and not on the profile.
+	# The profile lists the manifest's projects, this repository among
+	# them, and besides them only those named in $outside.
 	code=$(ask "repos/$org/slmanifests/contents/default.xml" -H 'Accept: application/vnd.github.raw')
 	if [ "$code" = 200 ]; then
 		grep -oE '<project[^>]* name="[^"]+"' "$tmp/body" | sed -E 's/.* name="([^"]+)"/\1/' |
-			grep -vxF -- "$self" | sort > "$tmp/manifest.set"
+			cat - <(printf '%s\n' $outside) | sort > "$tmp/manifest.set"
 		if [ -s "$tmp/manifest.set" ]; then
 			d=$(diff "$tmp/manifest.set" "$tmp/profile.set" | grep '^[<>]' | tr '\n' ' ')
-			[ -z "$d" ] || err profile/README.md "projects differ from slmanifests default.xml (< manifest only, > profile only): $d"
+			[ -z "$d" ] || err profile/README.md "projects differ from slmanifests default.xml plus '$outside' (< there only, > profile only): $d"
 		else
 			err slmanifests "default.xml lists no projects"
 		fi

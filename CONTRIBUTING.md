@@ -16,7 +16,9 @@ and a documentation repository.
 | slpkgs | [CONTRIBUTING.md](https://github.com/sunlightlinux/slpkgs/blob/main/CONTRIBUTING.md) |
 | sldocs | [CONTRIBUTING.md](https://github.com/sunlightlinux/sldocs/blob/main/CONTRIBUTING.md) |
 | slxbps | [CONTRIBUTING.md](https://github.com/sunlightlinux/slxbps/blob/main/CONTRIBUTING.md) |
+| .github | this guide |
 | slmanifests | [CONTRIBUTING.md](https://github.com/sunlightlinux/slmanifests/blob/main/CONTRIBUTING.md) |
+| ci | this guide: ci has none of its own |
 
 ## Finding the right repository
 
@@ -27,7 +29,9 @@ and a documentation repository.
 - A package, its template or the mirror: **slpkgs**
 - The Go port of the package manager itself (`xbps-query` and the other `xbps-*` tools): **slxbps**
 - A requirement, spec, plan or a write-up of a bug: **sldocs**
+- The organization's profile and the default community files: **.github**
 - What a `repo sync` checks out: **slmanifests**
+- The Jenkins pipeline that builds the packages, or the build, signing and mirror machines: **ci**
 
 Not sure? Open the issue where it seems closest; it can be moved.
 

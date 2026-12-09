@@ -14,7 +14,7 @@ that is wrong is still read by visitors first.
 
 ## 1. A claim you cannot check does not go in
 
-The profile describes eight projects. Every sentence about one of them
+The profile describes ten projects. Every sentence about one of them
 must be something that project's own README already says; check it
 there before writing it. If the project's README does not say it, the
 profile does not either.
@@ -36,12 +36,14 @@ project.
 
 ## 4. Scope
 
-- `profile/README.md` lists the eight projects of the `repo` manifest
-  ([slmanifests](https://github.com/sunlightlinux/slmanifests)). Adding
-  or removing one follows a change to the manifest, not the other way
-  round.
-- Repositories outside the manifest are not part of the public front
-  page; do not add them to the profile.
+- `profile/README.md` lists the nine projects of the `repo` manifest
+  ([slmanifests](https://github.com/sunlightlinux/slmanifests)), this
+  repository among them, and `ci`, which the manifest does not check
+  out (the maintainer's decision, 2026-12-09; `outside` in
+  `check-org.sh`). Adding or removing a manifest project follows a
+  change to the manifest, not the other way round.
+- Other repositories outside the manifest (`linux-sunlight`) are not
+  part of the public front page; do not add them to the profile.
 - Do not add workflows, labels or settings files here as a side effect of
   an edit; each is a decision for the maintainer.
 
