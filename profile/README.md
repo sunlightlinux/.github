@@ -20,7 +20,7 @@ from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
 | [**sldocs**](https://github.com/sunlightlinux/sldocs) | Requirements, specs, plans, the known-good configuration, and findings: bugs, fixes and what hid them | Markdown | — |
 | [**.github**](https://github.com/sunlightlinux/.github) | The organization-wide files: this profile, and the community files (code of conduct, contributing guide, security policy, issue and pull-request templates) a repository uses when it has none of its own | Markdown | — |
 | [**slmanifests**](https://github.com/sunlightlinux/slmanifests) | The `repo` manifest that checks all of the above out into one tree | XML | — |
-| [**ci**](https://github.com/sunlightlinux/ci) | Continuous integration: the Jenkins pipeline that builds packages with `xbps-src` on Sunlight build machines, and the scripts and settings of the machines that build, sign, publish and watch the distribution | shell | — |
+| [**ci**](https://github.com/sunlightlinux/ci) | Continuous integration: the Jenkins pipeline that builds packages with `xbps-src` on Sunlight build machines, and `slpkgs-build`, the script it runs there | shell | — |
 
 Not sure which one you need? The organization's
 [contributing guide](https://github.com/sunlightlinux/.github/blob/main/CONTRIBUTING.md#finding-the-right-repository)
