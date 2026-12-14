@@ -4,8 +4,9 @@
 init system.** [slinit](https://github.com/sunlightlinux/slinit) runs as
 PID 1, sessions are registered by [slinit-logind](https://github.com/sunlightlinux/slinit)
 through [slpam](https://github.com/sunlightlinux/slpam) instead of elogind,
-and the base system is installed by [slinstaller](https://github.com/sunlightlinux/slinstaller)
-from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
+the base system is installed by [slinstaller](https://github.com/sunlightlinux/slinstaller)
+from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs),
+and the live ISOs it starts from are built by [sldist](https://github.com/sunlightlinux/sldist).
 
 ## Projects
 
@@ -17,6 +18,7 @@ from packages built in [slpkgs](https://github.com/sunlightlinux/slpkgs).
 | [**slkernel**](https://github.com/sunlightlinux/slkernel) | The kernel: AOSP's `android-mainline` branches plus a small, listed set of Sunlight patches, released as tags | — | [tags](https://github.com/sunlightlinux/slkernel/tags) |
 | [**slpkgs**](https://github.com/sunlightlinux/slpkgs) | Package collection: an `xbps-src` fork of void-packages, with the Sunlight delta on `next` | shell | — |
 | [**slxbps**](https://github.com/sunlightlinux/slxbps) | The XBPS package manager ported to Go, as a drop-in replacement for the C tools, plus `slxbps`, a front end with history and undo; not yet used on real systems, so the distribution still installs with the C xbps | Go | ![release](https://img.shields.io/github/v/tag/sunlightlinux/slxbps?sort=semver&label=) |
+| [**sldist**](https://github.com/sunlightlinux/sldist) | Image builder: live ISOs, container images and WSL distributions, built from YAML definitions with everything taken from xbps packages | Go | — |
 | [**sldocs**](https://github.com/sunlightlinux/sldocs) | Requirements, specs, plans, the known-good configuration, and findings: bugs, fixes and what hid them | Markdown | — |
 | [**.github**](https://github.com/sunlightlinux/.github) | The organization-wide files: this profile, and the community files (code of conduct, contributing guide, security policy, issue and pull-request templates) a repository uses when it has none of its own | Markdown | — |
 | [**slmanifests**](https://github.com/sunlightlinux/slmanifests) | The `repo` manifest that checks all of the above out into one tree | XML | — |
